@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELURU CHANDRASEKHAR - Resume</title>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #0ea5e9;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --text: #334155;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .resume-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 50px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      position: relative;
+      border: 1px solid var(--border);
+    }
+
+    .actions-bar {
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-back {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.3s;
+    }
+
+    .btn-back:hover {
+      color: var(--primary);
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+
+    .btn-print:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-left h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      color: var(--dark);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .header-left h2 {
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-info {
+      text-align: right;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .contact-info p {
+      margin-bottom: 4px;
+    }
+
+    .contact-info a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-info a:hover {
+      color: var(--primary);
+    }
+
+    /* GRID LAYOUT */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    section {
+      margin-bottom: 10px;
+    }
+
+    section h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      color: var(--dark);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-category h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      background: var(--light);
+      color: var(--text);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* EXPERIENCE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .experience-item {
+      position: relative;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .exp-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .exp-company {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .exp-date {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .exp-bullets {
+      list-style-type: square;
+      margin-left: 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .exp-bullets li {
+      margin-bottom: 5px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .proj-item h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .proj-tech {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .proj-desc {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* EDUCATION */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .edu-degree {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .edu-school {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .edu-date {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body {
+        background: none;
+        color: #000;
+        padding: 0;
+      }
+
+      .actions-bar {
+        display: none;
+      }
+
+      .resume-container {
+        padding: 0;
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+
+      .resume-grid {
+        gap: 20px;
+      }
+
+      section h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .skill-tag {
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+      }
+
+      .btn-print,
+      .btn-back {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .resume-container {
+        padding: 30px 20px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-info {
+        text-align: left;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="actions-bar">
+    <a href="index.html" class="btn-back">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Portfolio
+    </a>
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="resume-container">
+    <header>
+      <div class="header-left">
+        <h1>VELURU CHANDRASEKHAR</h1>
+        <h2>AI Tools Researcher & Coding Platforms Developer</h2>
+      </div>
+      <div class="contact-info">
+        <p>📧 <a href="mailto:chandrasekharveluru0@gmail.com">chandrasekharveluru0@gmail.com</a></p>
+        <p>📱 +91 9949408547</p>
+        <p>📍 Andhra Pradesh, India</p>
+        <p>💻 <a href="https://github.com/chandrasekhar450" target="_blank">github.com/chandrasekhar450</a></p>
+        <p>🔗 <a href="https://linkedin.com/in/veluru-chandrasekhar-chowdary-5190522b4" target="_blank">linkedin.com/in/veluru-chandrasekhar-chowdary</a></p>
+      </div>
+    </header>
+
+    <div class="resume-grid">
+      <!-- SUMMARY -->
+      <section id="summary">
+        <h3>Professional Summary</h3>
+        <p class="about-text">
+          Innovative Software Developer and AI Researcher with 3+ years of experience designing and implementing simple AI tools and interactive web-based coding platforms. Passionate about educational technology, specifically creating clean interfaces that help students learn code logic and experiment with LLMs safely. Expert in MERN stack development, secure token sessions, AST parsers, and prompt wrappers tailored for research and student use.
+        </p>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <h3>Technical Skills</h3>
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h4>AI & Educational Tools</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">LLM Integrations (Gemini, OpenAI)</span>
+              <span class="skill-tag">Interactive Prompt Templates</span>
+              <span class="skill-tag">Lightweight RAG Systems</span>
+              <span class="skill-tag">ChromaDB & Vector Queries</span>
+              <span class="skill-tag">Hugging Face Explorations</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4>Coding Platforms</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">HTML/CSS/JS Playgrounds</span>
+              <span class="skill-tag">React.js & State Management</span>
+              <span class="skill-tag">Node.js Execution Sandboxes</span>
+              <span class="skill-tag">Express & MongoDB</span>
+              <span class="skill-tag">Visual Debug Loggers</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h4>Platform Security</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">JWT Token Session Auth</span>
+              <span class="skill-tag">Input Sanitization (XSS Blocks)</span>
+              <span class="skill-tag">Bash Shell Scripting</span>
+              <span class="skill-tag">Git & AWS Deployment Configs</span>
+              <span class="skill-tag">Linux Administrator</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <h3>Professional Experience</h3>
+        <div class="timeline">
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <span class="exp-title">AI Tools Developer & Researcher</span> | <span class="exp-company">Independent Research & Projects</span>
+              </div>
+              <span class="exp-date">June 2023 — Present</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Built and deployed simple student-focused AI micro-tools using Gemini and OpenAI APIs to explain complex coding syntaxes in natural language.</li>
+              <li>Researched student interaction patterns with AI prompt forms, redesigning visual layouts to lower technical learning curves by 30%.</li>
+              <li>Engineered lightweight Retrieval-Augmented Generation (RAG) study bots that process text files and summarize topics dynamically for students.</li>
+              <li>Secured student script execution paths by implementing input filters, preventing code injection attacks.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <span class="exp-title">Coding Platform & MERN Developer</span> | <span class="exp-company">Educational Web Project Consulting</span>
+              </div>
+              <span class="exp-date">June 2021 — May 2023</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Designed and maintained full-stack web applications utilizing React.js, Express, Node.js, and MongoDB, specifically targeted for student cohort usage.</li>
+              <li>Coded secure sign-in structures using JWT cookies, database hashing via bcrypt, and visual rate-limiting notifications.</li>
+              <li>Created visual debug trackers and regex parsers that display abstract syntax machines on-screen, assisting students in learning compiler logic.</li>
+              <li>Automated system backup scripts and code deployments using customized Bash shell configurations under Linux servers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <h3>Key Projects</h3>
+        <div class="projects-grid">
+          <div class="proj-item">
+            <h4>AI-Based Student Result Analysis (Major Project)</h4>
+            <div class="proj-tech">Python, Pandas, Scikit-learn, Flask, React.js</div>
+            <p class="proj-desc">Designed and implemented predictive analytics models to analyze and forecast student academic performance using historical performance data. Enables schools to identify at-risk students and customize study paths.</p>
+          </div>
+          <div class="proj-item">
+            <h4>Hotel Room Booking System (Major Project)</h4>
+            <div class="proj-tech">MongoDB, Express.js, React.js, Node.js</div>
+            <p class="proj-desc">Developed a responsive hotel room booking website that allows users to browse available rooms, view details, and make bookings through an intuitive, secure user interface.</p>
+          </div>
+          <div class="proj-item">
+            <h4>EduHack Student Hub (Hackathon Project)</h4>
+            <div class="proj-tech">Socket.io, Node.js, Gemini API, Express</div>
+            <p class="proj-desc">Designed and built a real-time peer-to-peer coding collaboration platform for students during a 24-hour hackathon. Features shared text editors, room sockets, and an integrated simple AI assistant.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div>
+            <span class="edu-degree">Bachelor of Technology (B.Tech) in Computer Science</span><br>
+            <span class="edu-school">Jawaharlal Nehru Technological University</span>
+          </div>
+          <span class="edu-date">Graduated 2021</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Automatically trigger printing if page is loaded with #print hash
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.hash === '#print') {
+        setTimeout(() => {
+          window.print();
+        }, 800);
+      }
+    });
+  </script>
+</body>
+
+</html>
